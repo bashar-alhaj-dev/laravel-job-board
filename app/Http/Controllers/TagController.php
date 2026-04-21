@@ -8,40 +8,67 @@ use Illuminate\Http\Request;
 
 class TagController extends Controller
 {
-    function index(){
-        $data = Tag::all();
-
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $data = Tag::paginate(10);
         return view('tag.index', ['tag' => $data , 'pageTitle' => 'Tags']);
     }
 
-    // function show($id) {
-    //     $tag = tag::findOrFail($id);
-    //     return view('tag.show', ['tag' => $tag, 'pageTitle' => $tag->title]);
-    // }
-
-    function create() {
-        Tag::create([
-            'title' => 'HTML',
-        ]);
-        return redirect('/tags');
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('tag.create', ['pageTitle' => 'Create New Tag']);
     }
 
-    function delete() {
-         Post::destroy(2);
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
     }
 
-    function testManyToMany() {
-    //     $post3 = Post::find(3);
-    //     $post4 = Post::find(4);
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $tag = Tag::find($id);
+        return view('tag.show', ['tag' => $tag, 'pageTitle' => 'view Tag']);
+    }
 
-    //     $post3->tags()->attach([1,2]);
-    //     $post4->tags()->attach([1]);
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $tag = Tag::find($id);
+        return view('tag.edit', ['tag' => $tag, 'pageTitle' => 'Edit Tag']);
+    }
 
-    //     return response()->json(([
-    //         'post3' => $post3->tags,
-    //         'post4' => $post4->tags,
-    //     ]));
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
 
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        Post::destroy(2);
+    }
+
+    function testManyToMany() 
+    {
         $tag = Tag::find(2);
 
         $tag->posts()->attach([6]);

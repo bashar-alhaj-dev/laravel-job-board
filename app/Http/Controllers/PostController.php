@@ -7,30 +7,62 @@ use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-    function index(){
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
         $data = Post::paginate(10);
 
         return view('post.index', ['posts' => $data , 'pageTitle' => 'Blog']);
     }
 
-    function show($id) {
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('post.create', ['pageTitle' => 'Blog - Create New Post']);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        // @ToDo: this will be completed in the forms section.
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
         $post = Post::findOrFail($id);
         return view('post.show', ['post' => $post, 'pageTitle' => $post->title]);
     }
 
-    function create() {
-        // $post = Post::create([
-        //     'title' => 'My first for my post',
-        //     'body' => 'This is first post',
-        //     'author' => 'Bashar',
-        //     'published' => true,
-        // ]);
-
-        Post::factory(1000)->create();
-        return redirect('/blog');
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        return view('post.edit', ['pageTitle' => 'Blog - Edit Post']);
     }
 
-    function delete() {
-        Post::destroy(2);
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        // @ToDo: this will be completed in the forms section.
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        // @ToDo: this will be completed in the forms section.
     }
 }
